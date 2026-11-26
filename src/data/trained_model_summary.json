@@ -1,0 +1,38 @@
+{
+  "dataset_path": "C:\\Users\\ALI\\Desktop\\New folder (2)\\aidra\\src\\data\\global_disaster_response_2018_2024.csv",
+  "rows": 50000,
+  "risk_threshold": 0.15902805185947322,
+  "features": [
+    "severity_index",
+    "casualties",
+    "economic_loss_usd",
+    "response_time_hours",
+    "aid_amount_usd",
+    "response_efficiency_score",
+    "recovery_days",
+    "latitude",
+    "longitude",
+    "country",
+    "disaster_type"
+  ],
+  "class_balance": {
+    "0": 25000,
+    "1": 25000
+  },
+  "models": {
+    "KNN": {
+      "accuracy": 0.9347,
+      "precision": 0.9529068555949156,
+      "recall": 0.9146,
+      "f1": 0.9333605469945913,
+      "roc_auc": 0.9848002400000001
+    },
+    "Naive Bayes": {
+      "accuracy": 0.8889,
+      "precision": 0.8653015216982904,
+      "recall": 0.9212,
+      "f1": 0.8923762472149569,
+      "roc_auc": 0.9593624
+    }
+  }
+}

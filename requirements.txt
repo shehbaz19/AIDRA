@@ -1,0 +1,10 @@
+# Optional Python dependencies for generating paper figures and charts
+# The main AIDRA application is a React/Vite project and uses npm dependencies.
+# These packages support dataset training, analytics, and chart generation.
+matplotlib>=3.8.0
+numpy>=1.26.0
+pandas>=2.2.0
+scikit-learn>=1.5.0
+joblib>=1.4.0
+flask>=3.0.0
+flask-cors>=4.0.0
