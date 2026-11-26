@@ -25,7 +25,7 @@ The interface visualizes roads, walls, fire zones, collapse zones, victims, ambu
 - Fuzzy environmental and time-based risk analysis
 - Dynamic road blocking and route replanning
 - Hospital delivery and rescue simulation metrics
-- Frontend machine-learning fallback plus an optional Flask ML API
+- Frontend machine-learning fallback plus an optional Flask prediction service
 - Dataset analytics and generated evaluation plots
 - An error boundary for graceful React render failures
 
@@ -105,7 +105,6 @@ It produces a normalized risk score and a `LOW`, `MEDIUM`, or `HIGH` label.
 The project provides both:
 
 1. A JavaScript KNN and Gaussian Naive Bayes fallback for immediate browser-side predictions.
-
 
 The Python pipeline creates a binary `high_risk` target from a composite risk score:
 
@@ -197,6 +196,7 @@ The React interface contains:
 ```text
 Ai_Project_AIDRA_SHEHBAZ092/
 ├── ml_training/
+│   ├── aidra.py
 │   ├── train_disaster_models.py
 │   └── artifacts/
 │       ├── training_summary.json
@@ -307,16 +307,16 @@ The frontend has a built-in JavaScript ML fallback, so it can run without the Fl
 In a separate activated Python environment:
 
 ```bash
-
+python ml_training/aidra.py
 ```
 
-The API runs at:
+The service runs at:
 
 ```text
 http://127.0.0.1:5000
 ```
 
-Start the Flask API before opening the ML tab if you want live predictions from the trained Python models.
+Start the Flask service before opening the ML tab if you want live predictions from the trained Python models.
 
 ### Train or Retrain the Models
 
@@ -333,28 +333,7 @@ This script reads the CSV dataset and regenerates:
 
 ---
 
-## Flask API Endpoints
-
-| Method | Endpoint | Purpose |
-| --- | --- | --- |
-| GET | `/api/health` | API health check |
-| GET | `/api/summary` | Training metrics and dataset analytics |
-| POST | `/api/predict` | Predict for one victim payload |
-| POST | `/api/predict-batch` | Predict for a batch of victims |
-
-Example health check:
-
-```bash
-curl http://127.0.0.1:5000/api/health
-```
-
-Example prediction payload:
-
-```bash
-curl -X POST http://127.0.0.1:5000/api/predict ^
-  -H "Content-Type: application/json" ^
-  -d "{\"severity_index\":3,\"casualties\":50,\"economic_loss_usd\":1000000,\"response_time_hours\":10,\"aid_amount_usd\":100000,\"response_efficiency_score\":80,\"recovery_days\":30,\"disaster_type\":\"Wildfire\",\"country\":\"India\"}"
-```
+The Flask service provides health status, training metrics, dataset analytics, and single-victim or batch prediction operations.
 
 ---
 
