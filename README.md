@@ -105,7 +105,7 @@ It produces a normalized risk score and a `LOW`, `MEDIUM`, or `HIGH` label.
 The project provides both:
 
 1. A JavaScript KNN and Gaussian Naive Bayes fallback for immediate browser-side predictions.
-2. A Python/scikit-learn training pipeline and Flask API using serialized `.joblib` models.
+
 
 The Python pipeline creates a binary `high_risk` target from a composite risk score:
 
@@ -158,7 +158,7 @@ Key columns:
 - `latitude`
 - `longitude`
 
-The frontend parses the CSV directly for local analytics and scenario generation. The Python API also reads the same dataset for summary and prediction endpoints.
+The frontend parses the CSV directly for local analytics and scenario generation.
 
 ---
 
@@ -187,7 +187,6 @@ The React interface contains:
 | Machine learning | scikit-learn |
 | Numeric processing | NumPy |
 | Model storage | Joblib |
-| Backend API | Flask and Flask-CORS |
 | Chart generation | Matplotlib |
 | Project language | JavaScript and Python |
 
@@ -198,7 +197,6 @@ The React interface contains:
 ```text
 Ai_Project_AIDRA_SHEHBAZ092/
 ├── ml_training/
-│   ├── api.py
 │   ├── train_disaster_models.py
 │   └── artifacts/
 │       ├── training_summary.json
@@ -304,12 +302,12 @@ http://localhost:5173
 
 The frontend has a built-in JavaScript ML fallback, so it can run without the Flask server.
 
-### Start the Flask ML API
+### Start the Flask ML
 
 In a separate activated Python environment:
 
 ```bash
-python ml_training/api.py
+
 ```
 
 The API runs at:
